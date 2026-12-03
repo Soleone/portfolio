@@ -1402,6 +1402,294 @@
       "target": "S",
       "gap": [],
       "source": "showcase.json"
+    },
+    {
+      "id": "local:products/usage",
+      "priority": "mid",
+      "title": "Usage Tray",
+      "pitch": "See how much OpenAI and Anthropic subscription capacity you have left, right in the Windows tray.",
+      "description": "The tiny number shows your five-hour balance, the bar shows your week, and hovering reveals when each resets. Click the icon to switch providers.",
+      "kind": "desktop-app",
+      "stage": "product",
+      "year": 2026,
+      "repo": "https://github.com/Soleone/usage",
+      "live": "https://usage.soleone.xyz",
+      "demo": {
+        "strategy": "hosted",
+        "local": "pnpm demo",
+        "externals": [
+          {
+            "name": "OpenAI and Anthropic subscriptions and usage endpoints",
+            "type": "service",
+            "seam": "Browser preview reads bundled sampleReadings instead of the desktop usage bridge",
+            "standIn": "canned",
+            "note": "Both providers show sample quotas and reset times; no account, credentials or provider calls are used."
+          },
+          {
+            "name": "Windows notification area",
+            "type": "app",
+            "seam": "Browser preview implements tray interactions around the shared icon and tooltip",
+            "standIn": "simulated",
+            "note": "The taskbar and provider menu are simulated; the icon and tooltip are the same code as in the Windows app."
+          }
+        ]
+      },
+      "media": {
+        "motion": "media/products-usage/motion.webp",
+        "capture": "pnpm media:capture"
+      },
+      "tier": "S",
+      "target": "A",
+      "gap": [],
+      "source": "showcase.json"
+    },
+    {
+      "id": "local:products/yap",
+      "priority": "mid",
+      "title": "Yap",
+      "pitch": "Listen to selected text, files, or terminal output, and replay anything Yap has read.",
+      "description": "Yap runs its voice model on your computer and saves each spoken sentence to disk. A tray app for Windows with a command you can pipe text into.",
+      "kind": "desktop-app",
+      "stage": "product",
+      "year": 2026,
+      "repo": "https://github.com/Soleone/yap",
+      "live": "https://yap.soleone.xyz",
+      "demo": {
+        "strategy": "replay",
+        "local": "pnpm demo",
+        "externals": [
+          {
+            "name": "Phonon voice model",
+            "type": "model",
+            "seam": "Bundled audio at the browser playback boundary",
+            "standIn": "replay",
+            "note": "The browser replays audio generated with Phonon; it does not read new text."
+          },
+          {
+            "name": "Local library",
+            "type": "data",
+            "seam": "Example reads in the shared library row",
+            "standIn": "canned",
+            "note": "The library shows two fictional examples, not anyone's reading history."
+          },
+          {
+            "name": "Desktop integration",
+            "type": "app",
+            "seam": "Browser entry uses the library and subtitles without Tauri",
+            "standIn": "omitted",
+            "note": "The tray, CLI, selection hotkey, model downloads, and personal library are available only in the desktop app."
+          }
+        ]
+      },
+      "media": {
+        "motion": "media/products-yap/motion.webp",
+        "capture": "pnpm media:capture"
+      },
+      "brand": {
+        "icon": "brand/products-yap/icon.svg"
+      },
+      "tier": "S",
+      "target": "A",
+      "gap": [],
+      "source": "showcase.json"
+    },
+    {
+      "id": "local:js/workwork",
+      "priority": "mid",
+      "title": "workwork",
+      "pitch": "Find maintenance work in your repos and see what needs your judgment before handing anything to a coding agent.",
+      "description": "Task blueprints gather candidates and rank them by review cost. Past decisions keep rejected work off the queue and bring other work back when its files change.",
+      "kind": "cli",
+      "stage": "product",
+      "year": 2026,
+      "repo": "https://github.com/Soleone/workwork",
+      "live": "https://workwork.soleone.xyz",
+      "demo": {
+        "strategy": "replay",
+        "local": "pnpm demo",
+        "externals": [
+          {
+            "name": "Repository and decision history",
+            "type": "data",
+            "seam": "demo/fixture-report.ts passes a temporary Daybook repo to Workwork's list and history functions",
+            "standIn": "simulated",
+            "note": "Real Workwork results come from a fictional Daybook repo and a synthetic decision."
+          },
+          {
+            "name": "GitHub outcomes",
+            "type": "service",
+            "seam": "The fixture has no remote and the browser only reads built assets",
+            "standIn": "omitted",
+            "note": "No shell, agents, GitHub access or credentials are available in the browser demo."
+          }
+        ]
+      },
+      "media": {
+        "motion": "media/js-workwork/motion.webp",
+        "capture": "bash demo/capture.sh"
+      },
+      "tier": "S",
+      "target": "A",
+      "gap": [],
+      "source": "showcase.json"
+    },
+    {
+      "id": "local:js/kit",
+      "priority": "mid",
+      "title": "kit",
+      "pitch": "Start projects from shared best practices and see what each project needs to catch up.",
+      "description": "A revision changelog guides upgrades without syncing over your work. Kit checks that tests cite spec rules, flags drift from component registries, and runs knip when configured.",
+      "kind": "cli",
+      "repo": "https://github.com/Soleone/kit",
+      "live": "https://kit.soleone.xyz",
+      "demo": {
+        "strategy": "browser-terminal",
+        "local": "npx --yes @soleone/showcase-terminal@0.2.0 --serve --port 4316 --out demo/dist/browser",
+        "externals": [
+          {
+            "name": "Local projects",
+            "type": "data",
+            "seam": "SRC",
+            "standIn": "simulated",
+            "note": "Kit sees only a synthetic project, not your source tree."
+          },
+          {
+            "name": "Git file listing",
+            "type": "app",
+            "seam": "git ls-files on PATH",
+            "standIn": "simulated",
+            "note": "A stand-in lists sample files; no Git repository is mounted."
+          },
+          {
+            "name": "Upstream tooling",
+            "type": "service",
+            "seam": "No vendored components or knip.json in the sample project",
+            "standIn": "omitted",
+            "note": "Scaffolding, registry comparisons and knip are not part of this demo."
+          }
+        ]
+      },
+      "media": {
+        "motion": "media/js-kit/motion.webp",
+        "capture": "npm --prefix demo run capture"
+      },
+      "tier": "S",
+      "target": "A",
+      "gap": [],
+      "source": "showcase.json"
+    },
+    {
+      "id": "local:js/asset-browser",
+      "priority": "high",
+      "title": "Asset Browser",
+      "pitch": "Find the right prop in an Unreal asset library by what it looks like, not just what its file is called.",
+      "description": "Preview meshes and textures in the browser, inspect exact Unreal references, and export pick lists for a game or coding agent. The read-only showcase uses two fictional packs.",
+      "kind": "local-web-app",
+      "stage": "prototype",
+      "year": 2026,
+      "repo": "https://github.com/Soleone/asset-browser",
+      "live": "https://asset-browser.soleone.xyz",
+      "demo": {
+        "strategy": "replay",
+        "local": "pnpm demo",
+        "externals": [
+          {
+            "name": "Local SQLite catalog and asset library",
+            "type": "data",
+            "seam": "Vite showcase build mode at the browser catalog API",
+            "standIn": "simulated",
+            "note": "Browse bundled original sample models and textures with fictional Unreal paths and hand-written labels."
+          },
+          {
+            "name": "Labeling and semantic search models",
+            "type": "model",
+            "seam": "Browser catalog search and sample caption fields",
+            "standIn": "omitted",
+            "note": "The sample only searches text; it does not generate labels or ask a model."
+          },
+          {
+            "name": "Unreal Editor and signed-in Fab library",
+            "type": "app",
+            "seam": "Local import and project actions",
+            "standIn": "omitted",
+            "note": "The read-only sample cannot import packs, save pick lists, or copy assets into Unreal projects."
+          }
+        ]
+      },
+      "media": {
+        "motion": "media/js-asset-browser/motion.webp",
+        "capture": "bash docs/media/capture-showcase.sh"
+      },
+      "brand": {
+        "icon": "brand/js-asset-browser/icon.svg"
+      },
+      "tier": "S",
+      "target": "S",
+      "gap": [],
+      "source": "showcase.json"
+    },
+    {
+      "id": "local:js/factory",
+      "priority": "high",
+      "title": "Factory",
+      "pitch": "Queue coding jobs overnight and review what came back in the morning.",
+      "description": "Pick small maintenance jobs or split a goal into dependent work. Factory schedules local coding agents within their usage limits and puts the results and questions in one inbox.",
+      "kind": "local-web-app",
+      "stage": "product",
+      "repo": "https://github.com/Soleone/factory",
+      "live": "https://factory.soleone.xyz",
+      "demo": {
+        "local": "pnpm demo",
+        "strategy": "replay",
+        "externals": [
+          {
+            "name": "Local workers, image generation and provider quotas",
+            "type": "model",
+            "seam": "build:demo browser transport",
+            "standIn": "simulated",
+            "note": "Worker activity and usage are simulated, and images are bundled illustrations; no agents, commands or providers are called."
+          },
+          {
+            "name": "Live Agent conversations",
+            "type": "model",
+            "seam": "build:demo browser transport",
+            "standIn": "canned",
+            "note": "Chat plays a sample conversation and gives canned replies; nothing is sent to a model or session."
+          },
+          {
+            "name": "workwork candidates",
+            "type": "app",
+            "seam": "build:demo browser transport",
+            "standIn": "canned",
+            "note": "Candidates come from two fictional projects; the demo never scans a repository."
+          },
+          {
+            "name": "GitHub pull requests",
+            "type": "service",
+            "seam": "build:demo browser transport",
+            "standIn": "simulated",
+            "note": "PRs and diffs are examples; review actions never contact GitHub or change a repository."
+          },
+          {
+            "name": "Factory state, worktrees and Tasks mirror",
+            "type": "data",
+            "seam": "build:demo browser transport",
+            "standIn": "omitted",
+            "note": "The demo uses only its bundled sample workspace and browser memory, not local files, credentials or the Tasks app."
+          }
+        ]
+      },
+      "media": {
+        "motion": "media/js-factory/motion.webp",
+        "capture": "pnpm media:capture"
+      },
+      "brand": {
+        "icon": "brand/js-factory/icon.svg"
+      },
+      "tier": "S",
+      "target": "S",
+      "gap": [],
+      "source": "showcase.json"
     }
   ]
 }
