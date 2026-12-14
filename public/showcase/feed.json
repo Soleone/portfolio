@@ -307,7 +307,7 @@
         "motion": "media/pi-pi-tasks/motion.webp",
         "capture": "npm run media:capture"
       },
-      "tier": "S",
+      "tier": "A",
       "target": "A",
       "gap": [],
       "source": "showcase.json"
@@ -798,9 +798,11 @@
           "#d52b1e"
         ]
       },
-      "tier": "S",
+      "tier": "C",
       "target": "A",
-      "gap": [],
+      "gap": [
+        "readme.concise"
+      ],
       "source": "showcase.json"
     },
     {
@@ -1095,15 +1097,11 @@
     {
       "id": "local:skills/prune",
       "priority": null,
-      "title": "Prune",
-      "pitch": "A removal-first, intent-aware review for coding agents.",
-      "kind": "other",
-      "year": 2026,
-      "repo": "https://github.com/Soleone/skills",
-      "tier": "C",
+      "title": "local:skills/prune",
+      "tier": null,
       "target": null,
       "gap": [],
-      "source": "draft"
+      "source": null
     },
     {
       "id": "local:skills/ux-prototype",
@@ -1203,7 +1201,8 @@
       "tier": "A",
       "target": "S",
       "gap": [
-        "readme.motion"
+        "readme.motion",
+        "readme.published"
       ],
       "source": "showcase.json"
     },
@@ -1352,7 +1351,7 @@
       "priority": "high",
       "title": "pluck",
       "pitch": "Select text in any app, press a hotkey, and send it to your own scripts or an AI agent from a small menu at the cursor.",
-      "description": "Actions are entries in one TOML file: a command that reads the text on stdin, or a prompt for an agent. Output streams into a panel, lands on the clipboard or replaces the selection. Agent sessions run on Pi.",
+      "description": "Actions are entries in one TOML file: a command that reads the text on stdin, or a prompt for an agent. Output streams into a panel, lands on the clipboard or replaces the selection. Agent sessions run on Pi, Claude Code or Codex.",
       "kind": "desktop-app",
       "stage": "product",
       "year": 2026,
@@ -1383,7 +1382,7 @@
             "note": "Scripts don't run in the browser; their output is canned."
           },
           {
-            "name": "Pi agent sessions",
+            "name": "Agent sessions",
             "type": "model",
             "seam": "the bridge in src/bridge.ts",
             "standIn": "canned",
@@ -1528,7 +1527,7 @@
         "motion": "media/js-workwork/motion.webp",
         "capture": "bash demo/capture.sh"
       },
-      "tier": "S",
+      "tier": "A",
       "target": "A",
       "gap": [],
       "source": "showcase.json"
@@ -1573,7 +1572,7 @@
         "motion": "media/js-kit/motion.webp",
         "capture": "npm --prefix demo run capture"
       },
-      "tier": "S",
+      "tier": "A",
       "target": "A",
       "gap": [],
       "source": "showcase.json"
