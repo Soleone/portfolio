@@ -1,6 +1,56 @@
 {
   "projects": [
     {
+      "id": "local:js/asset-browser",
+      "priority": "high",
+      "title": "Supplydrop",
+      "pitch": "Search every Unreal asset you own by what it looks like, generate the ones you're missing, and land them in your project.",
+      "description": "Props, characters, creatures, motions and sounds are made on your own PC. Preview them in 3D and collect pick lists for your game or coding agent. The demo runs the real interface on assets generated with it.",
+      "kind": "local-web-app",
+      "stage": "prototype",
+      "year": 2026,
+      "repo": "https://github.com/Soleone/supplydrop",
+      "live": "https://demo.supplydrop.soleone.xyz",
+      "demo": {
+        "strategy": "replay",
+        "local": "pnpm demo",
+        "externals": [
+          {
+            "name": "Local SQLite catalog and asset library",
+            "type": "data",
+            "seam": "Vite showcase build mode at the browser catalog API",
+            "standIn": "simulated",
+            "note": "Browse, search and list a fixed library of generated props, characters, creatures, clips and sounds."
+          },
+          {
+            "name": "Labeling and semantic search models",
+            "type": "model",
+            "seam": "Browser catalog search and sample caption fields",
+            "standIn": "omitted",
+            "note": "The demo only searches text; it does not generate labels or ask a model."
+          },
+          {
+            "name": "Unreal Editor and signed-in Fab library",
+            "type": "app",
+            "seam": "Local import and project actions",
+            "standIn": "omitted",
+            "note": "The demo cannot import packs or copy assets into Unreal projects."
+          }
+        ]
+      },
+      "media": {
+        "motion": "media/js-asset-browser/motion.webp",
+        "capture": "bash docs/media/capture-showcase.sh"
+      },
+      "brand": {
+        "icon": "brand/js-asset-browser/icon.svg"
+      },
+      "tier": "S",
+      "target": "S",
+      "gap": [],
+      "source": "showcase.json"
+    },
+    {
       "id": "local:products/tasks",
       "priority": "high",
       "title": "Tasks",
@@ -1575,58 +1625,6 @@
       "tier": "A",
       "target": "A",
       "gap": [],
-      "source": "showcase.json"
-    },
-    {
-      "id": "local:js/asset-browser",
-      "priority": "high",
-      "title": "Supplydrop",
-      "pitch": "Search every Unreal asset you own by what it looks like, generate the ones you're missing, and land them in your project.",
-      "description": "Props, characters, creatures, motions and sounds are made on your own PC. Preview them in 3D and collect pick lists for your game or coding agent. The demo runs the real interface on assets generated with it.",
-      "kind": "local-web-app",
-      "stage": "prototype",
-      "year": 2026,
-      "repo": "https://github.com/Soleone/supplydrop",
-      "live": "https://demo.supplydrop.soleone.xyz",
-      "demo": {
-        "strategy": "replay",
-        "local": "pnpm demo",
-        "externals": [
-          {
-            "name": "Local SQLite catalog and asset library",
-            "type": "data",
-            "seam": "Vite showcase build mode at the browser catalog API",
-            "standIn": "simulated",
-            "note": "Browse, search and list a fixed library of generated props, characters, creatures, clips and sounds."
-          },
-          {
-            "name": "Labeling and semantic search models",
-            "type": "model",
-            "seam": "Browser catalog search and sample caption fields",
-            "standIn": "omitted",
-            "note": "The demo only searches text; it does not generate labels or ask a model."
-          },
-          {
-            "name": "Unreal Editor and signed-in Fab library",
-            "type": "app",
-            "seam": "Local import and project actions",
-            "standIn": "omitted",
-            "note": "The demo cannot import packs or copy assets into Unreal projects."
-          }
-        ]
-      },
-      "media": {
-        "motion": "media/js-asset-browser/motion.webp",
-        "capture": "bash docs/media/capture-showcase.sh"
-      },
-      "brand": {
-        "icon": "brand/js-asset-browser/icon.svg"
-      },
-      "tier": "A",
-      "target": "S",
-      "gap": [
-        "live.homepage"
-      ],
       "source": "showcase.json"
     },
     {
