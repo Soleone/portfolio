@@ -46,6 +46,18 @@ export const priorityRank: Record<ProjectPriority, number> = {
 
 export const projects: Project[] = [
   {
+    title: "Supplydrop",
+    description:
+      "Search every Unreal asset you own by what it looks like, generate the ones you're missing, and land them in your project.",
+    year: "2026",
+    priority: "high",
+    type: "Local web app",
+    tech: [],
+    href: "https://github.com/Soleone/supplydrop",
+    // The product site, which links to the demo. The feed's live link is the demo itself.
+    live: "https://supplydrop.soleone.xyz",
+  },
+  {
     title: "LogDig",
     description:
       "Turns saved Pi coding-agent sessions into a daily Markdown work journal, four sessions at a time, without touching handwritten notes.",
