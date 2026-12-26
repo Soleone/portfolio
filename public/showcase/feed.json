@@ -262,7 +262,7 @@
         "motion": "media/products-showcase/motion.webp",
         "capture": "npm run media:capture"
       },
-      "tier": "S",
+      "tier": "A",
       "target": "A",
       "gap": [],
       "source": "showcase.json"
@@ -1527,7 +1527,7 @@
         "motion": "media/js-workwork/motion.webp",
         "capture": "bash demo/capture.sh"
       },
-      "tier": "A",
+      "tier": "S",
       "target": "A",
       "gap": [],
       "source": "showcase.json"
@@ -1580,14 +1580,14 @@
     {
       "id": "local:js/asset-browser",
       "priority": "high",
-      "title": "Asset Browser",
-      "pitch": "Find the right prop in an Unreal asset library by what it looks like, not just what its file is called.",
-      "description": "Preview meshes and textures in the browser, inspect exact Unreal references, and export pick lists for a game or coding agent. The read-only showcase uses two fictional packs.",
+      "title": "Supplydrop",
+      "pitch": "Search every Unreal asset you own by what it looks like, generate the ones you're missing, and land them in your project.",
+      "description": "Props, characters, creatures, motions and sounds are made on your own PC. Preview them in 3D and collect pick lists for your game or coding agent. The demo runs the real interface on assets generated with it.",
       "kind": "local-web-app",
       "stage": "prototype",
       "year": 2026,
-      "repo": "https://github.com/Soleone/asset-browser",
-      "live": "https://asset-browser.soleone.xyz",
+      "repo": "https://github.com/Soleone/supplydrop",
+      "live": "https://demo.supplydrop.soleone.xyz",
       "demo": {
         "strategy": "replay",
         "local": "pnpm demo",
@@ -1597,21 +1597,21 @@
             "type": "data",
             "seam": "Vite showcase build mode at the browser catalog API",
             "standIn": "simulated",
-            "note": "Browse bundled original sample models and textures with fictional Unreal paths and hand-written labels."
+            "note": "Browse, search and list a fixed library of generated props, characters, creatures, clips and sounds."
           },
           {
             "name": "Labeling and semantic search models",
             "type": "model",
             "seam": "Browser catalog search and sample caption fields",
             "standIn": "omitted",
-            "note": "The sample only searches text; it does not generate labels or ask a model."
+            "note": "The demo only searches text; it does not generate labels or ask a model."
           },
           {
             "name": "Unreal Editor and signed-in Fab library",
             "type": "app",
             "seam": "Local import and project actions",
             "standIn": "omitted",
-            "note": "The read-only sample cannot import packs, save pick lists, or copy assets into Unreal projects."
+            "note": "The demo cannot import packs or copy assets into Unreal projects."
           }
         ]
       },
@@ -1622,9 +1622,11 @@
       "brand": {
         "icon": "brand/js-asset-browser/icon.svg"
       },
-      "tier": "S",
+      "tier": "A",
       "target": "S",
-      "gap": [],
+      "gap": [
+        "live.homepage"
+      ],
       "source": "showcase.json"
     },
     {
@@ -1685,9 +1687,11 @@
       "brand": {
         "icon": "brand/js-factory/icon.svg"
       },
-      "tier": "S",
+      "tier": "A",
       "target": "S",
-      "gap": [],
+      "gap": [
+        "readme.published"
+      ],
       "source": "showcase.json"
     }
   ]
