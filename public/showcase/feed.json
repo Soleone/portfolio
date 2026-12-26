@@ -1493,6 +1493,58 @@
       "source": "showcase.json"
     },
     {
+      "id": "local:gpusage",
+      "priority": "mid",
+      "title": "GPUsage",
+      "pitch": "See how much GPU memory is in use, right in the Windows tray.",
+      "description": "The number is GB of VRAM, and the bar turns amber, then red as it fills up. Hover for GPU load, temperature and power, plus CPU and system memory. For NVIDIA cards.",
+      "kind": "desktop-app",
+      "stage": "product",
+      "year": 2026,
+      "tech": [
+        "Tauri",
+        "Rust",
+        "TypeScript",
+        "React"
+      ],
+      "repo": "https://github.com/Soleone/gpusage",
+      "demo": {
+        "strategy": "hosted",
+        "local": "pnpm demo",
+        "externals": [
+          {
+            "name": "NVIDIA GPU and system readings",
+            "type": "hardware",
+            "seam": "The browser page renders sample stats instead of the Tauri gpu_stats and system_stats commands",
+            "standIn": "simulated",
+            "note": "Four sample workloads on an RTX 4090. Nothing is read from the visitor's computer."
+          },
+          {
+            "name": "Windows notification area",
+            "type": "app",
+            "seam": "src/demo.tsx draws a taskbar around the app's own icon and popup",
+            "standIn": "simulated",
+            "note": "The taskbar is simulated; the icon and popup are the same code as in the Windows app."
+          }
+        ]
+      },
+      "media": {
+        "motion": "media/gpusage/motion.webp",
+        "capture": "pnpm media:capture"
+      },
+      "brand": {
+        "icon": "brand/gpusage/icon.svg",
+        "colors": [
+          "#a3e635",
+          "#141417"
+        ]
+      },
+      "tier": "A",
+      "target": "A",
+      "gap": [],
+      "source": "showcase.json"
+    },
+    {
       "id": "local:products/yap",
       "priority": "mid",
       "title": "Yap",
