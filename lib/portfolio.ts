@@ -94,7 +94,7 @@ export const projects: Project[] = [
     year: "2023",
     priority: "high",
     type: "Website",
-    tech: ["Remix", "Prisma", "Tailwind"],
+    tech: ["Remix", "Cloudflare Workers", "Tailwind"],
     href: "https://github.com/Soleone/topdeck",
     icon: "/projects/icons/topdeck.png",
   },
